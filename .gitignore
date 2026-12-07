@@ -1,10 +1,11 @@
 target/
 out/
+output/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
-.jar
+*.jar
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
