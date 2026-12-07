@@ -38,7 +38,7 @@ public class RandomUserClient implements UserReader {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
 
         if (response.statusCode() != 200) {
-            throw new IOException("Service responded status: " + response.statusCode());
+            throw new IOException("Service responded with status " + response.statusCode());
         }
 
         return parse(response.body());
