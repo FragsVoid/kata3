@@ -2,7 +2,7 @@
 
 Ingeniería de Software 2 (ULPGC)
 
-Vídeo: ENLACE_AL_VIDEO
+Vídeo: https://youtu.be/FV1lNX_IXxc
 
 ## Objetivo
 
