@@ -1,5 +1,6 @@
 package software.ulpgc;
 
+import com.google.gson.JsonParseException;
 import software.ulpgc.api.RandomUserClient;
 import software.ulpgc.api.UserReader;
 import software.ulpgc.dto.User;
@@ -14,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Main {
 
@@ -36,9 +38,11 @@ public class Main {
             }
             System.out.println("Summary written to: " + OUTPUT_FILE);
         } catch (IOException e) {
-            System.err.println("Could not get users: " + e);
+            System.err.println("Could not get users: " + e.getMessage());
         } catch (InterruptedException e) {
             System.err.println("Interrupted.");
+        } catch (JsonParseException e) {
+            System.err.println("Invalid JSON: " + e.getMessage());
         }
     }
 }
