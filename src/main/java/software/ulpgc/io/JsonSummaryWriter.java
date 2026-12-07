@@ -2,6 +2,7 @@ package software.ulpgc.io;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import software.ulpgc.summary.CountrySummary;
 import software.ulpgc.summary.UserSummary;
 
 import java.io.IOException;
@@ -20,6 +21,12 @@ public class JsonSummaryWriter {
     public void write(UserSummary userSummary, OutputStream outputStream) throws IOException {
         Writer writer = new OutputStreamWriter(outputStream, StandardCharsets.UTF_8);
         gson.toJson(userSummary, writer);
+        writer.flush();
+    }
+
+    public void write(CountrySummary countrySummary, OutputStream outputStream) throws IOException {
+        Writer writer = new OutputStreamWriter(outputStream, StandardCharsets.UTF_8);
+        gson.toJson(countrySummary, writer);
         writer.flush();
     }
 }
