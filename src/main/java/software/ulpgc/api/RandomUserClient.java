@@ -48,7 +48,7 @@ public class RandomUserClient implements UserReader {
         RandomUserResponse response = gson.fromJson(body, RandomUserResponse.class);
 
         if (response == null || response.results() == null) {
-            throw new JsonParseException("Response has no results");
+            throw new JsonParseException("Could not find any results");
         }
 
         return response.results();

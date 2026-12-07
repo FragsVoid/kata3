@@ -1,5 +1,6 @@
 package software.ulpgc;
 
+
 import software.ulpgc.api.RandomUserClient;
 import software.ulpgc.api.UserReader;
 import software.ulpgc.dto.User;
@@ -18,11 +19,12 @@ public class Main {
 
     private static final String SERVICE_URL = "https://randomuser.me/api/?results=20&seed=ulpgc&inc=gender,name,location,nat";
     private static final Duration TIMEOUT = Duration.ofSeconds(5);
+    private static final String GENDER = "female";
     private static final Path OUTPUT_FILE = Path.of("output", "users.json");
 
     static void main() {
         UserReader reader = new RandomUserClient(URI.create(SERVICE_URL), TIMEOUT);
-        UserSummarizer summarizer = new UserSummarizer();
+        UserSummarizer summarizer = new UserSummarizer(GENDER);
         JsonSummaryWriter writer = new JsonSummaryWriter();
 
         try {
