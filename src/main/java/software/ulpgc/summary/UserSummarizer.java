@@ -12,7 +12,7 @@ public class UserSummarizer {
                 .map(user -> user.name().first() + " " + user.name().last())
                 .toList();
 
-        return new UserSummary(names);
+        return new UserSummary(names, names.size());
     }
 
     private boolean hasName(User user) {
