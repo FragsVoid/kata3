@@ -38,7 +38,7 @@ class RandomUserClientTest {
             """;
 
     private static final String EXPECTED = """
-            {"names": ["Ana Pérez", "Luis García"], "total": 2}
+            {"gender": "female", "names": ["Ana Pérez"], "total": 1}
             """;
 
     private static final Duration TIMEOUT = Duration.ofMillis(500);
@@ -71,7 +71,7 @@ class RandomUserClientTest {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
         List<User> users = clientFor("/ok").fetchUsers();
-        new JsonSummaryWriter().write(new UserSummarizer().summarize(users), output);
+        new JsonSummaryWriter().write(new UserSummarizer("female").summarize(users), output);
 
         String json = output.toString(StandardCharsets.UTF_8);
         assertEquals(JsonParser.parseString(EXPECTED), JsonParser.parseString(json));

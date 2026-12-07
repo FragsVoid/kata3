@@ -6,13 +6,20 @@ import java.util.List;
 
 public class UserSummarizer {
 
+    private final String gender;
+
+    public UserSummarizer(String gender) {
+        this.gender = gender;
+    }
+
     public UserSummary summarize(List<User> users) {
         List<String> names = users.stream()
+                .filter(user -> gender.equals(user.gender()))
                 .filter(this::hasName)
                 .map(user -> user.name().first() + " " + user.name().last())
                 .toList();
 
-        return new UserSummary(names, names.size());
+        return new UserSummary(gender, names, names.size());
     }
 
     private boolean hasName(User user) {
